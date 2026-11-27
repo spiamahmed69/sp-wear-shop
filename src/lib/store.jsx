@@ -12,6 +12,13 @@ const LS = {
   orders: 'sp-wear-shop-orders',
   products: 'sp-wear-shop-products',
   settings: 'sp-wear-shop-settings',
+  wishlist: 'sp-wear-shop-wishlist',
+  reviews: 'sp-wear-shop-reviews',
+  returns: 'sp-wear-shop-returns',
+  addresses: 'sp-wear-shop-addresses',
+  paymentMethods: 'sp-wear-shop-payment-methods',
+  pwOverrides: 'sp-wear-shop-pw-overrides',
+  readNotifications: 'sp-wear-shop-read-notifications',
 }
 
 function load(key, fallback) {
@@ -51,6 +58,12 @@ export function StoreProvider({ children }) {
   const [orders, setOrders] = useState(() => load(LS.orders, []))
   const [productOverrides, setProductOverrides] = useState(() => load(LS.products, null))
   const [settings, setSettings] = useState(() => load(LS.settings, DEFAULT_SETTINGS))
+  const [wishlist, setWishlist] = useState(() => load(LS.wishlist, []))
+  const [reviews, setReviews] = useState(() => load(LS.reviews, []))
+  const [returns, setReturns] = useState(() => load(LS.returns, []))
+  const [addresses, setAddresses] = useState(() => load(LS.addresses, []))
+  const [paymentMethods, setPaymentMethods] = useState(() => load(LS.paymentMethods, []))
+  const [readNotifications, setReadNotifications] = useState(() => load(LS.readNotifications, []))
   const [cartOpen, setCartOpen] = useState(false)
   const openCart = () => setCartOpen(true)
   const closeCart = () => setCartOpen(false)
@@ -60,6 +73,12 @@ export function StoreProvider({ children }) {
   useEffect(() => save(LS.orders, orders), [orders])
   useEffect(() => { if (productOverrides) save(LS.products, productOverrides) }, [productOverrides])
   useEffect(() => save(LS.settings, settings), [settings])
+  useEffect(() => save(LS.wishlist, wishlist), [wishlist])
+  useEffect(() => save(LS.reviews, reviews), [reviews])
+  useEffect(() => save(LS.returns, returns), [returns])
+  useEffect(() => save(LS.addresses, addresses), [addresses])
+  useEffect(() => save(LS.paymentMethods, paymentMethods), [paymentMethods])
+  useEffect(() => save(LS.readNotifications, readNotifications), [readNotifications])
 
   // Products: seed data, overridden by admin edits in localStorage.
   const products = useMemo(() => {
@@ -116,21 +135,28 @@ export function StoreProvider({ children }) {
   const cartTotal = cart.reduce((s, i) => s + i.price * i.qty, 0)
 
   // --- Auth (demo, local only) ---
+  // Demo accounts have fixed passwords, but a changed password is stored as
+  // an override in localStorage so "change password" works for them too.
+  const effectivePassword = (email, fallback) => {
+    const overrides = load(LS.pwOverrides, {})
+    return overrides[email.trim().toLowerCase()] || fallback
+  }
   const login = (email, password) => {
-    if (email.trim().toLowerCase() === DEMO_CUSTOMER.email && password === DEMO_CUSTOMER.password) {
+    const em = email.trim().toLowerCase()
+    if (em === DEMO_CUSTOMER.email && password === effectivePassword(em, DEMO_CUSTOMER.password)) {
       const demo = { name: DEMO_CUSTOMER.name, email: DEMO_CUSTOMER.email, role: 'customer' }
       setUser(demo)
       return { ok: true, user: demo }
     }
-    if (email.trim().toLowerCase() === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+    if (em === ADMIN_EMAIL && password === effectivePassword(em, ADMIN_PASSWORD)) {
       const admin = { name: 'অ্যাডমিন', email: ADMIN_EMAIL, role: 'admin' }
       setUser(admin)
       return { ok: true, user: admin }
     }
     const users = load(LS.users, [])
-    const found = users.find((u) => u.email === email.trim().toLowerCase() && u.password === password)
+    const found = users.find((u) => u.email === em && u.password === password)
     if (!found) return { ok: false, error: 'ইমেইল বা পাসওয়ার্ড সঠিক নয়।' }
-    const u = { name: found.name, email: found.email, role: 'customer' }
+    const u = { name: found.name, email: found.email, phone: found.phone || '', role: 'customer' }
     setUser(u)
     return { ok: true, user: u }
   }
@@ -145,6 +171,67 @@ export function StoreProvider({ children }) {
     return { ok: true, user: u }
   }
   const logout = () => setUser(null)
+
+  // --- My Account: profile + password (local only) ---
+  const updateProfile = ({ name, phone }) => {
+    if (!user) return { ok: false }
+    const next = { ...user, name: name.trim(), phone: (phone || '').trim() }
+    setUser(next)
+    const users = load(LS.users, [])
+    save(LS.users, users.map((u) => (u.email === user.email ? { ...u, name: next.name, phone: next.phone } : u)))
+    return { ok: true, user: next }
+  }
+  const changePassword = (current, nextPw) => {
+    if (!user) return { ok: false, error: 'লগ ইন করা নেই।' }
+    const em = user.email.toLowerCase()
+    const users = load(LS.users, [])
+    const found = users.find((u) => u.email === em)
+    const currentOk = found
+      ? found.password === current
+      : current === effectivePassword(em, em === ADMIN_EMAIL ? ADMIN_PASSWORD : DEMO_CUSTOMER.password)
+    if (!currentOk) return { ok: false, error: 'বর্তমান পাসওয়ার্ড সঠিক নয়।' }
+    if (found) {
+      save(LS.users, users.map((u) => (u.email === em ? { ...u, password: nextPw } : u)))
+    } else {
+      const overrides = load(LS.pwOverrides, {})
+      save(LS.pwOverrides, { ...overrides, [em]: nextPw })
+    }
+    return { ok: true }
+  }
+
+  // --- My Account: wishlist / reviews / returns / addresses / payments ---
+  const toggleWishlist = (productId) => {
+    setWishlist((prev) => (prev.includes(productId) ? prev.filter((id) => id !== productId) : [...prev, productId]))
+  }
+  const addReview = ({ productId, rating, text }) => {
+    const review = { id: `RV-${Date.now()}`, productId, rating, text: text.trim(), email: user?.email || '', createdAt: new Date().toISOString() }
+    setReviews((prev) => [review, ...prev])
+    return review
+  }
+  const addReturn = ({ orderId, reason, note }) => {
+    const req = { id: `RT-${Date.now()}`, orderId, reason, note: (note || '').trim(), status: 'Pending', createdAt: new Date().toISOString() }
+    setReturns((prev) => [req, ...prev])
+    return req
+  }
+  const saveAddress = (data) => {
+    if (data.id) {
+      setAddresses((prev) => prev.map((a) => (a.id === data.id ? { ...a, ...data } : a)))
+      return data.id
+    }
+    const id = `AD-${Date.now()}`
+    setAddresses((prev) => [...prev, { ...data, id, isDefault: prev.length === 0 ? true : !!data.isDefault }])
+    return id
+  }
+  const deleteAddress = (id) => setAddresses((prev) => prev.filter((a) => a.id !== id))
+  const setDefaultAddress = (id) => setAddresses((prev) => prev.map((a) => ({ ...a, isDefault: a.id === id })))
+  const savePaymentMethod = ({ type, number }) => {
+    const id = `PM-${Date.now()}`
+    setPaymentMethods((prev) => [...prev, { id, type, number: number.trim(), createdAt: new Date().toISOString() }])
+    return id
+  }
+  const deletePaymentMethod = (id) => setPaymentMethods((prev) => prev.filter((m) => m.id !== id))
+  const markNotificationRead = (id) => setReadNotifications((prev) => (prev.includes(id) ? prev : [...prev, id]))
+  const markAllNotificationsRead = (ids) => setReadNotifications((prev) => [...new Set([...prev, ...ids])])
 
   // --- Orders (local only; Firebase can replace this later) ---
   const placeOrder = ({ customer, items, total, deliveryCharge, payment, transactionId }) => {
@@ -170,8 +257,12 @@ export function StoreProvider({ children }) {
   const value = {
     cart, cartCount, cartTotal, addToCart, updateQty, removeFromCart, clearCart,
     cartOpen, openCart, closeCart, onCartOpen: openCart,
-    user, login, register, logout,
+    user, login, register, logout, updateProfile, changePassword,
     orders, placeOrder, updateOrderStatus, findOrder,
+    wishlist, toggleWishlist, reviews, addReview, returns, addReturn,
+    addresses, saveAddress, deleteAddress, setDefaultAddress,
+    paymentMethods, savePaymentMethod, deletePaymentMethod,
+    readNotifications, markNotificationRead, markAllNotificationsRead,
     products, addProduct, updateProduct, deleteProduct, resetProducts,
     settings, updateSettings,
   }

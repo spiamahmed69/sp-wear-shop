@@ -38,8 +38,9 @@ export function Stars({ rating, reviews }) {
 }
 
 export default function ProductCard({ product }) {
-  const { addToCart, openCart } = useStore()
+  const { addToCart, openCart, wishlist, toggleWishlist } = useStore()
   const pct = discountPct(product)
+  const wished = wishlist.includes(product.id)
   const add = () => {
     addToCart(product, { label: product.sizes[0] }, 1)
     openCart()
@@ -71,8 +72,8 @@ export default function ProductCard({ product }) {
           <button onClick={add} className="btn-orange flex-1 py-2 text-sm">
             <IconCart width={16} height={16} /> কার্টে যোগ করুন
           </button>
-          <button aria-label={`${product.name} উইশলিস্টে রাখুন`} className="w-10 shrink-0 border border-gray-200 text-gray-500 rounded-md flex items-center justify-center hover:text-red-600 hover:border-red-300">
-            <IconHeart width={18} height={18} />
+          <button onClick={() => toggleWishlist(product.id)} aria-label={wished ? `${product.name} উইশলিস্ট থেকে সরান` : `${product.name} উইশলিস্টে রাখুন`} aria-pressed={wished} className={`w-10 shrink-0 border rounded-md flex items-center justify-center ${wished ? 'text-red-600 border-red-300 bg-red-50' : 'text-gray-500 border-gray-200 hover:text-red-600 hover:border-red-300'}`}>
+            <IconHeart filled={wished} width={18} height={18} />
           </button>
         </div>
       </div>

@@ -12,7 +12,10 @@ import Category from './pages/Category'
 import ProductDetail from './pages/ProductDetail'
 import Cart from './pages/Cart'
 import TrackOrder from './pages/TrackOrder'
-import Account from './pages/Account'
+import AccountLayout from './pages/account/AccountLayout'
+import { AccountOverview, AccountOrders } from './pages/account/sections-orders'
+import { AccountWishlist, AccountReviews, AccountCoupons, AccountRewards, AccountReturns } from './pages/account/sections-shop'
+import { AccountProfile, AccountAddresses, AccountPayments, AccountNotifications, AccountPassword, AccountSecurity } from './pages/account/sections-settings'
 import { Login, Signup } from './pages/Auth'
 import About from './pages/About'
 import Contact from './pages/Contact'
@@ -73,7 +76,22 @@ export function AppRoutes() {
           <Route path="/track-order" element={<TrackOrder />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
-          <Route path="/my-account" element={<Account />} />
+          <Route path="/my-account" element={<AccountLayout />}>
+            <Route index element={<AccountOverview />} />
+            <Route path="orders" element={<AccountOrders />} />
+            <Route path="history" element={<AccountOrders history />} />
+            <Route path="wishlist" element={<AccountWishlist />} />
+            <Route path="reviews" element={<AccountReviews />} />
+            <Route path="coupons" element={<AccountCoupons />} />
+            <Route path="rewards" element={<AccountRewards />} />
+            <Route path="returns" element={<AccountReturns />} />
+            <Route path="profile" element={<AccountProfile />} />
+            <Route path="addresses" element={<AccountAddresses />} />
+            <Route path="payments" element={<AccountPayments />} />
+            <Route path="notifications" element={<AccountNotifications />} />
+            <Route path="password" element={<AccountPassword />} />
+            <Route path="security" element={<AccountSecurity />} />
+          </Route>
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/faq" element={<Faq />} />
