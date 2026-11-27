@@ -137,7 +137,7 @@ export default function Home() {
       </section>
 
       {/* Blogs */}
-      <section className="max-w-[1300px] mx-auto px-4 pb-14">
+      <section id="blog" className="max-w-[1300px] mx-auto px-4 pb-14">
         <SectionHeader title="ব্লগ ও খবর" to="/faq" actionLabel="সব দেখুন" />
         <div className="grid md:grid-cols-3 gap-5">
           {BLOGS.map((b) => (

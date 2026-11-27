@@ -103,7 +103,7 @@ export function StoreProvider({ children }) {
       const key = `${product.id}:${variant.label}`
       const found = prev.find((i) => i.key === key)
       if (found) return prev.map((i) => (i.key === key ? { ...i, qty: i.qty + qty } : i))
-      return [...prev, { key, productId: product.id, name: product.name, colors: product.colors, short: product.short, slug: product.slug, variant: variant.label, price: variant.price ?? product.price, qty }]
+      return [...prev, { key, productId: product.id, name: product.name, colors: product.colors, short: product.short, img: product.img || null, slug: product.slug, variant: variant.label, price: variant.price ?? product.price, qty }]
     })
   }
   const updateQty = (key, qty) => {

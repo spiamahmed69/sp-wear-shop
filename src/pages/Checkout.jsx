@@ -107,7 +107,7 @@ export default function Checkout() {
             <ul className="mt-4 space-y-3">
               {cart.map((it) => (
                 <li key={it.key} className="flex gap-3 items-center">
-                  <ProductTile product={{ colors: it.colors, short: it.short, name: it.name }} className="w-12 h-12 rounded-md shrink-0" textClass="text-xs" />
+                  <ProductTile product={{ colors: it.colors, short: it.short, img: it.img, name: it.name }} className="w-12 h-12 rounded-md shrink-0" textClass="text-xs" />
                   <span className="flex-1 text-sm min-w-0"><span className="block font-semibold text-gray-900 leading-snug">{it.name}</span><span className="text-gray-500">{it.variant} × {it.qty}</span></span>
                   <span className="font-bold text-sm">{fmt(it.price * it.qty)}</span>
                 </li>

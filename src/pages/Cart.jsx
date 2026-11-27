@@ -51,7 +51,7 @@ export default function Cart() {
             {cart.map((item) => (
               <div key={item.key} className="grid grid-cols-[64px_1fr_auto] sm:grid-cols-[1fr_120px_130px_110px_40px] gap-3 items-center px-4 sm:px-5 py-4 border-b border-gray-100 last:border-b-0">
                 <div className="flex gap-3 items-center min-w-0">
-                  <ProductTile product={{ colors: item.colors, short: item.short, name: item.name }} className="w-16 h-16 rounded-lg shrink-0" textClass="text-sm" />
+                  <ProductTile product={{ colors: item.colors, short: item.short, img: item.img, name: item.name }} className="w-16 h-16 rounded-lg shrink-0" textClass="text-sm" />
                   <div className="min-w-0">
                     <Link to={`/product/${item.slug}`} className="font-bold text-gray-900 hover:text-[#ea580c] leading-snug block">{item.name}</Link>
                     <p className="text-xs text-gray-500 mt-0.5">সাইজ: {item.variant}</p>

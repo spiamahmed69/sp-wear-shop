@@ -1,10 +1,21 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CATEGORY_MAP, discountPct, fmt } from '../data/products'
 import { useStore } from '../lib/store'
 import { IconCart, IconHeart, IconStar } from './icons'
 
-// Gradient tile — renders instantly, no external image, no lazy-load blank bug.
+// Product visual: real demo photo when the product has one; gradient tile
+// (with the product's short label) as the fallback when there is no photo
+// or the photo fails to load — so a card never goes blank.
 export function ProductTile({ product, className = '', textClass = 'text-2xl' }) {
+  const [imgFailed, setImgFailed] = useState(false)
+  if (product.img && !imgFailed) {
+    return (
+      <div className={`relative overflow-hidden bg-gray-100 ${className}`}>
+        <img src={product.img} alt={product.name} loading="lazy" onError={() => setImgFailed(true)} className="absolute inset-0 w-full h-full object-cover" />
+      </div>
+    )
+  }
   return (
     <div
       className={`flex items-center justify-center ${className}`}

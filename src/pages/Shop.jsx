@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useStore } from '../lib/store'
 import { CATEGORIES, CATEGORY_MAP, fmt } from '../data/products'
-import ProductCard from '../components/ProductCard'
+import ProductCard, { ProductTile } from '../components/ProductCard'
 import { PageHero } from '../components/SectionHeader'
 import { IconGrid, IconList } from '../components/icons'
 
@@ -21,9 +21,11 @@ export default function Shop() {
   const [view, setView] = useState('grid')
   const [page, setPage] = useState(1)
   const q = (params.get('q') || '').trim().toLowerCase()
+  const badge = params.get('badge') || ''
 
   const filtered = useMemo(() => {
     let list = [...products]
+    if (badge) list = list.filter((p) => p.badge === badge)
     if (cats.length) list = list.filter((p) => cats.includes(p.category))
     if (q) list = list.filter((p) => p.name.toLowerCase().includes(q) || CATEGORY_MAP[p.category]?.name.includes(q))
     if (minPrice !== '') list = list.filter((p) => p.price >= Number(minPrice))
@@ -38,19 +40,19 @@ export default function Shop() {
       default: list.sort((a, b) => b.reviews - a.reviews)
     }
     return list
-  }, [products, cats, q, minPrice, maxPrice, minRating, inStock, sort])
+  }, [products, cats, q, badge, minPrice, maxPrice, minRating, inStock, sort])
 
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
   const cur = Math.min(page, pages)
   const shown = filtered.slice((cur - 1) * PAGE_SIZE, cur * PAGE_SIZE)
   const toggleCat = (s) => { setCats((c) => c.includes(s) ? c.filter((x) => x !== s) : [...c, s]); setPage(1) }
   const reset = () => { setCats([]); setMinPrice(''); setMaxPrice(''); setMinRating(0); setInStock(false); setParams({}); setPage(1) }
-  const title = slug && CATEGORY_MAP[slug] ? CATEGORY_MAP[slug].name : 'সব পোশাক'
-  const crumb = <>হোম / {slug && CATEGORY_MAP[slug] ? <>দোকান / {CATEGORY_MAP[slug].name}</> : 'দোকান'}</>
+  const title = badge === 'flash' ? 'অফার ও ডিল' : badge === 'new' ? 'নতুন পণ্য' : slug && CATEGORY_MAP[slug] ? CATEGORY_MAP[slug].name : 'সব পোশাক'
+  const crumb = <>হোম / {badge ? <>দোকান / {title}</> : slug && CATEGORY_MAP[slug] ? <>দোকান / {CATEGORY_MAP[slug].name}</> : 'দোকান'}</>
 
   return (
     <div className="fade-in">
-      <PageHero title={title} subtitle={q ? `খোঁজা হচ্ছে: "${q}"` : 'আমাদের সব পোশাক এক জায়গায় — পছন্দমতো বেছে অর্ডার করুন।'} breadcrumb={crumb} />
+      <PageHero title={title} subtitle={q ? `খোঁজা হচ্ছে: "${q}"` : badge === 'flash' ? 'সীমিত সময়ের ফ্ল্যাশ সেল — ছাড়ের পণ্যগুলো এক জায়গায়।' : badge === 'new' ? 'সদ্য আসা নতুন পণ্যগুলো দেখে নিন।' : 'আমাদের সব পোশাক এক জায়গায় — পছন্দমতো বেছে অর্ডার করুন।'} breadcrumb={crumb} />
       <section className="max-w-[1300px] mx-auto px-4 py-8">
         <p className="mb-4 text-xs text-gray-500 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2">ডেমো ক্যাটালগ — এই পেজের পণ্যগুলো নমুনা; আসল পণ্যের ছবি ও বিবরণ পরে যুক্ত হবে।</p>
         <div className="grid lg:grid-cols-[260px_1fr] gap-6 items-start">
@@ -118,7 +120,7 @@ export default function Shop() {
               <div className="space-y-3">
                 {shown.map((p) => (
                   <article key={p.id} className="bg-white border border-gray-200 rounded-xl p-4 flex gap-4 items-center">
-                    <Link to={`/product/${p.slug}`} className="shrink-0 w-20 h-20 rounded-lg flex items-center justify-center text-white font-bold" style={{ background: `linear-gradient(135deg, ${p.colors[0]}, ${p.colors[1]})` }}>{p.short}</Link>
+                    <Link to={`/product/${p.slug}`} className="shrink-0 w-20 h-20 rounded-lg overflow-hidden"><ProductTile product={p} className="w-20 h-20" textClass="text-sm" /></Link>
                     <div className="min-w-0 flex-1">
                       <h3 className="font-bold text-gray-900"><Link to={`/product/${p.slug}`} className="hover:text-[#ea580c]">{p.name}</Link></h3>
                       <p className="text-sm text-gray-500 line-clamp-1">{p.desc}</p>

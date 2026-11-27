@@ -3,6 +3,8 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { StoreProvider, useStore } from './lib/store'
 import Header from './components/Header'
 import Footer from './components/Footer'
+import MobileBottomNav from './components/MobileBottomNav'
+import BackToTop from './components/BackToTop'
 import CartDrawer from './components/CartDrawer'
 import Home from './pages/Home'
 import Shop from './pages/Shop'
@@ -41,6 +43,7 @@ export function AppRoutes() {
     return (
       <>
         <ScrollToTop />
+        <BackToTop />
         <Routes>
           <Route path="/dashboard" element={<DashboardLayout />}>
             <Route index element={<DashboardHome />} />
@@ -58,7 +61,9 @@ export function AppRoutes() {
     <>
       <ScrollToTop />
       <Header onCartOpen={openCart} />
-      <main id="main" className="min-h-[60vh]">
+      {/* Bottom padding keeps the footer clear of the mobile app nav bar */}
+      <div className="pb-[68px] lg:pb-0">
+        <main id="main" className="min-h-[60vh]">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/shop" element={<Shop />} />
@@ -78,7 +83,10 @@ export function AppRoutes() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      <Footer />
+        <Footer />
+      </div>
+      <MobileBottomNav />
+      <BackToTop />
       <CartDrawer open={cartOpen} onClose={closeCart} />
     </>
   )

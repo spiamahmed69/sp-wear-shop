@@ -63,11 +63,15 @@ export default function ProductDetail() {
         <div className="bg-white border border-gray-200 rounded-xl overflow-hidden grid md:grid-cols-2">
           {/* Gallery — instant gradient tiles, no lazy-load blank bug */}
           <div className="p-4 sm:p-6">
-            <ProductTile product={{ ...product, colors: thumbs[thumb] }} className="w-full aspect-square rounded-lg" textClass="text-4xl sm:text-5xl" />
+            <ProductTile product={thumb === 0 ? product : { ...product, img: null, colors: thumbs[thumb] }} className="w-full aspect-square rounded-lg" textClass="text-4xl sm:text-5xl" />
             <div className="flex gap-3 mt-3">
               {thumbs.map((g, i) => (
-                <button key={i} onClick={() => setThumb(i)} aria-label={`ছবি ${i + 1}`} className={`w-16 h-16 sm:w-20 sm:h-20 rounded-lg flex items-center justify-center text-white font-bold text-sm ${thumb === i ? 'ring-2 ring-[#f97316] ring-offset-2' : 'opacity-80 hover:opacity-100'}`} style={{ background: `linear-gradient(135deg, ${g[0]}, ${g[1]})` }}>
-                  {product.short}
+                <button key={i} onClick={() => setThumb(i)} aria-label={`ছবি ${i + 1}`} className={`w-16 h-16 sm:w-20 sm:h-20 rounded-lg overflow-hidden shrink-0 ${thumb === i ? 'ring-2 ring-[#f97316] ring-offset-2' : 'opacity-80 hover:opacity-100'}`}>
+                  {i === 0 && product.img ? (
+                    <img src={product.img} alt="" className="w-full h-full object-cover" />
+                  ) : (
+                    <span className="w-full h-full flex items-center justify-center text-white font-bold text-sm" style={{ background: `linear-gradient(135deg, ${g[0]}, ${g[1]})` }}>{product.short}</span>
+                  )}
                 </button>
               ))}
             </div>

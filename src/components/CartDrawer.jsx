@@ -26,7 +26,7 @@ export default function CartDrawer({ open, onClose }) {
             <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4">
               {cart.map((item) => (
                 <div key={item.key} className="flex gap-3 border border-gray-100 rounded-lg p-3">
-                  <ProductTile product={{ colors: item.colors, short: item.short, name: item.name }} className="w-16 h-16 rounded-md shrink-0" textClass="text-sm" />
+                  <ProductTile product={{ colors: item.colors, short: item.short, img: item.img, name: item.name }} className="w-16 h-16 rounded-md shrink-0" textClass="text-sm" />
                   <div className="flex-1 min-w-0">
                     <p className="font-semibold text-sm text-gray-900 leading-snug">{item.name}</p>
                     <p className="text-xs text-gray-500 mt-0.5">সাইজ: {item.variant}</p>
