@@ -28,16 +28,6 @@ function useCountdown() {
   return left
 }
 
-function CarouselRow({ products }) {
-  return (
-    <div className="flex gap-4 overflow-x-auto no-scrollbar snap-x pb-1">
-      {products.map((p) => (
-        <div key={p.id} className="snap-start shrink-0 w-[220px] sm:w-[240px]"><ProductCard product={p} /></div>
-      ))}
-    </div>
-  )
-}
-
 export default function Home() {
   const { products } = useStore()
   const [slide, setSlide] = useState(0)
@@ -110,7 +100,9 @@ export default function Home() {
               ))}
             </div>
           </div>
-          <CarouselRow products={FLASH_PRODUCTS} />
+          <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
+            {FLASH_PRODUCTS.map((p) => (<ProductCard key={p.id} product={p} />))}
+          </div>
         </div>
       </section>
 
@@ -133,7 +125,9 @@ export default function Home() {
       {/* Most selling */}
       <section className="max-w-[1300px] 3xl:max-w-[1560px] mx-auto px-4 pb-12">
         <SectionHeader title="সবচেয়ে বেশি বিক্রি" to="/shop" />
-        <CarouselRow products={BESTSELLERS} />
+        <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
+          {BESTSELLERS.map((p) => (<ProductCard key={p.id} product={p} />))}
+        </div>
       </section>
 
       {/* Blogs */}
