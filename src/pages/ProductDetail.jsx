@@ -3,7 +3,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom'
 import { useStore } from '../lib/store'
 import { CATEGORY_MAP, discountPct, fmt } from '../data/products'
 import ProductCard, { ProductTile, Stars } from '../components/ProductCard'
-import { IconPlus, IconMinus, IconHeart, IconCompare } from '../components/icons'
+import { IconPlus, IconMinus, IconHeart } from '../components/icons'
 
 const SAMPLE_REVIEWS = [
   { name: 'রহিম উদ্দিন', rating: 5, text: 'কাপড়ের মান খুব ভালো, সাইজ ঠিকমতো মিলেছে। ডেলিভারিও দ্রুত পেয়েছি।' },
@@ -13,8 +13,9 @@ const SAMPLE_REVIEWS = [
 export default function ProductDetail() {
   const { slug } = useParams()
   const navigate = useNavigate()
-  const { products, addToCart, openCart } = useStore()
+  const { products, addToCart, openCart, wishlist, toggleWishlist } = useStore()
   const product = products.find((p) => p.slug === slug)
+  const wished = product ? wishlist.includes(product.id) : false
   const [size, setSize] = useState(null)
   const [qty, setQty] = useState(1)
   const [tab, setTab] = useState('desc')
@@ -114,8 +115,9 @@ export default function ProductDetail() {
               <button onClick={doAdd} className="btn-orange w-full py-3.5">{added ? 'কার্টে যোগ হয়েছে!' : 'কার্টে যোগ করুন'}</button>
               <button onClick={buyNow} className="btn-dark w-full py-3.5">এখনই কিনুন</button>
               <div className="flex gap-2">
-                <button className="btn-outline flex-1 py-2.5 text-sm"><IconHeart width={16} height={16} /> উইশলিস্ট</button>
-                <button className="btn-outline flex-1 py-2.5 text-sm"><IconCompare width={16} height={16} /> তুলনা করুন</button>
+                <button onClick={() => toggleWishlist(product.id)} aria-pressed={wished} className={`btn-outline flex-1 py-2.5 text-sm ${wished ? 'text-red-600 border-red-300 bg-red-50' : ''}`}>
+                  <IconHeart filled={wished} width={16} height={16} /> {wished ? 'উইশলিস্টে আছে' : 'উইশলিস্ট'}
+                </button>
                 <button onClick={share} className="btn-outline flex-1 py-2.5 text-sm">{copied ? 'লিংক কপি হয়েছে!' : 'শেয়ার করুন'}</button>
               </div>
             </div>

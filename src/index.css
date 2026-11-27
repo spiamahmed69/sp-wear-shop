@@ -16,7 +16,7 @@
 }
 
 html { scroll-behavior: smooth; }
-body { background: #f3f4f6; color: #1f2937; font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif; }
+body { background: #f3f4f6; color: #1f2937; font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif; overflow-x: clip; }
 ::selection { background: #f97316; color: #fff; }
 
 /* SP Wear Shop design tokens — ShopMart-style orange #F97316, white cards, amber stars */

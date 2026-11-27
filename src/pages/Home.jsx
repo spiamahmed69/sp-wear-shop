@@ -64,7 +64,7 @@ export default function Home() {
                 এখনই কিনুন <IconArrow width={16} height={16} />
               </Link>
             </div>
-            <span className="absolute right-6 sm:right-12 bottom-6 text-white/25 text-7xl sm:text-8xl font-bold select-none">{s.short}</span>
+            <span className="hidden sm:block absolute right-6 sm:right-12 bottom-6 text-white/25 text-7xl sm:text-8xl font-bold select-none">{s.short}</span>
             <button onClick={() => setSlide((slide - 1 + SLIDES.length) % SLIDES.length)} aria-label="আগের স্লাইড" className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/30 text-white flex items-center justify-center hover:bg-black/50">‹</button>
             <button onClick={() => setSlide((slide + 1) % SLIDES.length)} aria-label="পরের স্লাইড" className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/30 text-white flex items-center justify-center hover:bg-black/50">›</button>
             <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">

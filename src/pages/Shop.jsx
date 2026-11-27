@@ -20,6 +20,8 @@ export default function Shop() {
   const [sort, setSort] = useState('popular')
   const [view, setView] = useState('grid')
   const [page, setPage] = useState(1)
+  // Mobile: filters are hidden behind a button so products are visible first.
+  const [filtersOpen, setFiltersOpen] = useState(false)
   const q = (params.get('q') || '').trim().toLowerCase()
   const badge = params.get('badge') || ''
 
@@ -49,6 +51,7 @@ export default function Shop() {
   const reset = () => { setCats([]); setMinPrice(''); setMaxPrice(''); setMinRating(0); setInStock(false); setParams({}); setPage(1) }
   const title = badge === 'flash' ? 'অফার ও ডিল' : badge === 'new' ? 'নতুন পণ্য' : slug && CATEGORY_MAP[slug] ? CATEGORY_MAP[slug].name : 'সব পোশাক'
   const crumb = <>হোম / {badge ? <>দোকান / {title}</> : slug && CATEGORY_MAP[slug] ? <>দোকান / {CATEGORY_MAP[slug].name}</> : 'দোকান'}</>
+  const activeFilters = cats.length + (minPrice !== '' ? 1 : 0) + (maxPrice !== '' ? 1 : 0) + (minRating ? 1 : 0) + (inStock ? 1 : 0)
 
   return (
     <div className="fade-in">
@@ -56,8 +59,8 @@ export default function Shop() {
       <section className="max-w-[1300px] mx-auto px-4 py-8">
         <p className="mb-4 text-xs text-gray-500 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2">ডেমো ক্যাটালগ — এই পেজের পণ্যগুলো নমুনা; আসল পণ্যের ছবি ও বিবরণ পরে যুক্ত হবে।</p>
         <div className="grid lg:grid-cols-[260px_1fr] gap-6 items-start">
-          {/* Left filter sidebar */}
-          <aside className="bg-white border border-gray-200 rounded-xl p-5 lg:sticky lg:top-[140px]">
+          {/* Left filter sidebar — collapsible on mobile so products show first */}
+          <aside className={`${filtersOpen ? 'block' : 'hidden'} lg:block bg-white border border-gray-200 rounded-xl p-5 lg:sticky lg:top-[140px]`}>
             <div className="flex items-center justify-between">
               <h2 className="font-bold text-lg">ফিল্টার</h2>
               <button onClick={reset} className="text-sm text-[#ea580c] font-bold">রিসেট</button>
@@ -99,6 +102,9 @@ export default function Shop() {
                 {filtered.length === 0 ? 'কোনো পণ্য পাওয়া যায়নি' : `দেখানো হচ্ছে ${((cur - 1) * PAGE_SIZE) + 1}–${Math.min(cur * PAGE_SIZE, filtered.length)} / ${filtered.length}টি পণ্য`}
               </p>
               <div className="flex items-center gap-2">
+                <button onClick={() => setFiltersOpen((v) => !v)} aria-expanded={filtersOpen} className={`lg:hidden btn-outline px-3.5 py-2 text-sm ${filtersOpen ? 'border-[#f97316] text-[#ea580c]' : ''}`}>
+                  ফিল্টার {activeFilters > 0 && <span className="ml-1 min-w-[20px] h-5 px-1 rounded-full bg-[#f97316] text-white text-[11px] font-bold inline-flex items-center justify-center">{activeFilters}</span>}
+                </button>
                 <label className="text-sm text-gray-500" htmlFor="sort">সাজান:</label>
                 <select id="sort" value={sort} onChange={(e) => setSort(e.target.value)} className="input-plain w-auto py-2 text-sm">
                   <option value="popular">জনপ্রিয়তা</option>

@@ -150,7 +150,7 @@ export default function Header({ onCartOpen }) {
           <button onClick={() => setDrawerOpen(true)} aria-label="মেনু খুলুন" className="lg:hidden w-10 h-10 shrink-0 rounded-md text-white flex items-center justify-center hover:bg-white/10">
             <IconMenu />
           </button>
-          <Link to="/" className="flex items-center gap-2 shrink-0 min-w-0" aria-label="SP Wear Shop — হোম">
+          <Link to="/" className="flex items-center gap-2 min-w-0" aria-label="SP Wear Shop — হোম">
             <span className="w-10 h-10 rounded-md bg-white text-[#ea580c] flex items-center justify-center text-lg font-bold shrink-0">SP</span>
             <span className="leading-tight min-w-0">
               <span className="block text-[19px] sm:text-[22px] font-bold text-white truncate">{settings.shopName}</span>
