@@ -56,7 +56,7 @@ export default function Shop() {
   return (
     <div className="fade-in">
       <PageHero title={title} subtitle={q ? `খোঁজা হচ্ছে: "${q}"` : badge === 'flash' ? 'সীমিত সময়ের ফ্ল্যাশ সেল — ছাড়ের পণ্যগুলো এক জায়গায়।' : badge === 'new' ? 'সদ্য আসা নতুন পণ্যগুলো দেখে নিন।' : 'আমাদের সব পোশাক এক জায়গায় — পছন্দমতো বেছে অর্ডার করুন।'} breadcrumb={crumb} />
-      <section className="max-w-[1300px] mx-auto px-4 py-8">
+      <section className="max-w-[1300px] 3xl:max-w-[1560px] mx-auto px-4 py-8">
         <p className="mb-4 text-xs text-gray-500 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2">ডেমো ক্যাটালগ — এই পেজের পণ্যগুলো নমুনা; আসল পণ্যের ছবি ও বিবরণ পরে যুক্ত হবে।</p>
         <div className="grid lg:grid-cols-[260px_1fr] gap-6 items-start">
           {/* Left filter sidebar — collapsible on mobile so products show first */}
@@ -119,7 +119,7 @@ export default function Shop() {
             </div>
 
             {view === 'grid' ? (
-              <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
                 {shown.map((p) => (<ProductCard key={p.id} product={p} />))}
               </div>
             ) : (

@@ -25,7 +25,7 @@ export default function ProductDetail() {
 
   if (!product) {
     return (
-      <div className="max-w-[1300px] mx-auto px-4 py-20 text-center">
+      <div className="max-w-[1300px] 3xl:max-w-[1560px] mx-auto px-4 py-20 text-center">
         <h1 className="text-2xl font-bold text-gray-900">পণ্যটি পাওয়া যায়নি</h1>
         <Link to="/shop" className="btn-orange px-5 py-2.5 text-sm mt-4 inline-flex">সব পোশাক দেখুন</Link>
       </div>
@@ -56,7 +56,7 @@ export default function ProductDetail() {
 
   return (
     <div className="fade-in">
-      <div className="max-w-[1300px] mx-auto px-4 py-6 sm:py-8">
+      <div className="max-w-[1300px] 3xl:max-w-[1560px] mx-auto px-4 py-6 sm:py-8">
         <p className="text-sm text-gray-500 mb-4">
           <Link to="/" className="hover:text-[#ea580c]">হোম</Link> / <Link to="/shop" className="hover:text-[#ea580c]">দোকান</Link>
           {cat && <> / <Link to={`/category/${cat.slug}`} className="hover:text-[#ea580c]">{cat.name}</Link></>} / {product.name}
@@ -156,7 +156,7 @@ export default function ProductDetail() {
         </div>
 
         <h2 className="text-xl sm:text-2xl font-bold mt-10 mb-5 text-gray-900">সম্পর্কিত পণ্য</h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pb-4">
+        <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-4 gap-4 pb-4">
           {relatedFill.map((p) => (<ProductCard key={p.id} product={p} />))}
         </div>
       </div>

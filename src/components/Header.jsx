@@ -132,7 +132,7 @@ export default function Header({ onCartOpen }) {
       <a href="#main" className="sr-only">মূল কনটেন্টে যান</a>
       {/* Utility top bar — orange, like ShopMart (black only in footer strip) */}
       <div className="w-full text-white text-[12px] sm:text-[13px] font-medium" style={{ background: '#ea580c' }}>
-        <div className="max-w-[1300px] mx-auto px-4 py-1.5 flex items-center justify-between gap-4">
+        <div className="max-w-[1300px] 3xl:max-w-[1560px] mx-auto px-4 py-1.5 flex items-center justify-between gap-4">
           <span className="truncate">৬,৫০০ টাকার বেশি অর্ডারে সারাদেশে ফ্রি ডেলিভারি</span>
           <nav className="hidden md:flex items-center gap-4 shrink-0" aria-label="সহায়ক লিংক">
             <Link to="/track-order" className="hover:underline">অর্ডার ট্র্যাক করুন</Link>
@@ -146,7 +146,7 @@ export default function Header({ onCartOpen }) {
 
       {/* Sticky orange main header */}
       <header className="sticky top-0 z-40 w-full shadow-md" style={{ background: '#f97316' }}>
-        <div className="max-w-[1300px] mx-auto px-4 flex items-center gap-3 h-[64px] sm:h-[72px]">
+        <div className="max-w-[1300px] 3xl:max-w-[1560px] mx-auto px-4 flex items-center gap-3 h-[64px] sm:h-[72px]">
           <button onClick={() => setDrawerOpen(true)} aria-label="মেনু খুলুন" className="lg:hidden w-10 h-10 shrink-0 rounded-md text-white flex items-center justify-center hover:bg-white/10">
             <IconMenu />
           </button>
@@ -180,7 +180,7 @@ export default function Header({ onCartOpen }) {
 
         {/* Desktop category nav — with icons */}
         <nav className="hidden lg:block border-t border-white/20" aria-label="ক্যাটাগরি">
-          <div className="max-w-[1300px] mx-auto px-4 flex items-center gap-6 text-[15px] font-semibold text-white">
+          <div className="max-w-[1300px] 3xl:max-w-[1560px] mx-auto px-4 flex items-center gap-6 text-[15px] font-semibold text-white">
             <NavLink to="/shop" className={({ isActive }) => `py-2.5 flex items-center gap-1.5 ${isActive ? 'underline underline-offset-4' : 'hover:underline underline-offset-4'}`}>
               <IconGrid width={17} height={17} /> সব পোশাক
             </NavLink>

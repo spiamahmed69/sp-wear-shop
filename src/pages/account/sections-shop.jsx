@@ -15,7 +15,7 @@ export function AccountWishlist() {
       {items.length === 0 ? (
         <Empty text="উইশলিস্ট খালি। পণ্যের হার্ট আইকনে চাপ দিয়ে এখানে সংরক্ষণ করুন।" to="/shop" action="কেনাকাটা করুন" />
       ) : (
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 gap-4">
           {items.map((p) => (<ProductCard key={p.id} product={p} />))}
         </div>
       )}

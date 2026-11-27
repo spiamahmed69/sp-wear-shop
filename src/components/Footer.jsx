@@ -13,7 +13,7 @@ const BENEFITS = [
 export function BenefitsStrip() {
   return (
     <section className="w-full bg-white border-y border-gray-200" aria-label="আমাদের প্রতিশ্রুতি">
-      <div className="max-w-[1300px] mx-auto px-4 py-8 grid grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="max-w-[1300px] 3xl:max-w-[1560px] mx-auto px-4 py-8 grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-6">
         {BENEFITS.map((t) => (
           <div key={t.title} className="flex items-start gap-3">
             <span className="w-11 h-11 shrink-0 border-2 border-[#f97316] text-[#ea580c] rounded-md flex items-center justify-center"><t.icon width={22} height={22} /></span>
@@ -34,7 +34,7 @@ export default function Footer() {
     <footer>
       <BenefitsStrip />
       <div className="bg-[#111827] text-white">
-        <div className="max-w-[1300px] mx-auto px-4 py-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="max-w-[1300px] 3xl:max-w-[1560px] mx-auto px-4 py-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-2">
               <span className="w-10 h-10 rounded-md bg-[#f97316] text-white flex items-center justify-center text-lg font-bold">SP</span>
@@ -101,7 +101,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="bg-black">
-          <p className="max-w-[1300px] mx-auto text-center text-sm text-white/80 py-4 px-4">© {new Date().getFullYear()} {settings.shopName} — সর্বস্বত্ব সংরক্ষিত। <span className="text-orange-400 font-semibold">সেরা পোশাক, সেরা দাম।</span></p>
+          <p className="max-w-[1300px] 3xl:max-w-[1560px] mx-auto text-center text-sm text-white/80 py-4 px-4">© {new Date().getFullYear()} {settings.shopName} — সর্বস্বত্ব সংরক্ষিত। <span className="text-orange-400 font-semibold">সেরা পোশাক, সেরা দাম।</span></p>
         </div>
       </div>
     </footer>

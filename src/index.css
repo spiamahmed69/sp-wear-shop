@@ -13,6 +13,21 @@
   --color-brand-light: #ffedd5;
   --color-ink: #111827;
   --color-star: #f59e0b;
+
+  /* Responsive breakpoints — mobile-first, per the spec.
+     Base styles = Small Mobile (320px). Variants:
+     xs 375px Standard Mobile · ml 425px Large Mobile · sm 576px Small Tablet
+     md 768px Tablet · lt 992px Large Tablet · lg 1024px Laptop
+     xl 1280px Small Desktop · 2xl 1440px Desktop · 3xl 1920px Full HD+ */
+  --breakpoint-xs: 375px;
+  --breakpoint-ml: 425px;
+  --breakpoint-sm: 576px;
+  --breakpoint-md: 768px;
+  --breakpoint-lt: 992px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1440px;
+  --breakpoint-3xl: 1920px;
 }
 
 html { scroll-behavior: smooth; }

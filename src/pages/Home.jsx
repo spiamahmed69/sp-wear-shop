@@ -53,12 +53,12 @@ export default function Home() {
   return (
     <div className="fade-in">
       {/* Hero — carousel + side banner, centred ~1300px container */}
-      <section className="max-w-[1300px] mx-auto px-4 pt-4 sm:pt-6">
+      <section className="max-w-[1300px] 3xl:max-w-[1560px] mx-auto px-4 pt-4 sm:pt-6">
         <div className="grid lg:grid-cols-[1fr_320px] gap-4">
           <div key={slide} className="hero-slide relative rounded-xl overflow-hidden min-h-[280px] sm:min-h-[360px] flex items-center" style={{ background: `linear-gradient(100deg, ${s.grad[0]}, ${s.grad[1]})` }}>
             <div className="p-6 sm:p-10 text-white max-w-lg">
               <p className="text-sm font-bold tracking-wide text-white/85">{s.tag}</p>
-              <h1 className="mt-2 text-3xl sm:text-5xl font-bold leading-tight">{s.title}</h1>
+              <h1 className="mt-2 text-[clamp(1.75rem,6.5vw,3rem)] font-bold leading-tight">{s.title}</h1>
               <p className="mt-3 text-white/90 text-base sm:text-lg">{s.sub}</p>
               <Link to={s.to} className="mt-6 inline-flex items-center gap-2 bg-white text-gray-900 font-bold px-6 py-3 rounded-md hover:bg-gray-100">
                 এখনই কিনুন <IconArrow width={16} height={16} />
@@ -84,9 +84,9 @@ export default function Home() {
       </section>
 
       {/* Categories — circular, 8 cols desktop → 4 → 2 */}
-      <section className="max-w-[1300px] mx-auto px-4 pt-10 pb-12">
+      <section className="max-w-[1300px] 3xl:max-w-[1560px] mx-auto px-4 pt-10 pb-12">
         <SectionHeader title="পণ্যের ক্যাটাগরি" to="/shop" />
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-4">
           {CATEGORIES.map((c) => (
             <Link key={c.slug} to={`/category/${c.slug}`} className="group text-center">
               <span className="mx-auto w-20 h-20 sm:w-24 sm:h-24 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-md group-hover:scale-105 transition-transform" style={{ background: `linear-gradient(135deg, ${c.grad[0]}, ${c.grad[1]})` }}>{c.short}</span>
@@ -97,7 +97,7 @@ export default function Home() {
       </section>
 
       {/* Flash Sale */}
-      <section className="max-w-[1300px] mx-auto px-4 pb-12">
+      <section className="max-w-[1300px] 3xl:max-w-[1560px] mx-auto px-4 pb-12">
         <div className="bg-white border border-gray-200 rounded-xl p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
             <h2 className="text-xl sm:text-2xl font-bold text-gray-900">ফ্ল্যাশ সেল <span className="text-[#ea580c]">— তাড়াতাড়ি করুন! সীমিত সময়ের অফার</span></h2>
@@ -115,31 +115,31 @@ export default function Home() {
       </section>
 
       {/* Featured */}
-      <section className="max-w-[1300px] mx-auto px-4 pb-12">
+      <section className="max-w-[1300px] 3xl:max-w-[1560px] mx-auto px-4 pb-12">
         <SectionHeader title="ফিচার্ড পণ্য" to="/shop" />
-        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
+        <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
           {FEATURED_PRODUCTS.map((p) => (<ProductCard key={p.id} product={p} />))}
         </div>
       </section>
 
       {/* Recent */}
-      <section className="max-w-[1300px] mx-auto px-4 pb-12">
+      <section className="max-w-[1300px] 3xl:max-w-[1560px] mx-auto px-4 pb-12">
         <SectionHeader title="সাম্প্রতিক পণ্য" to="/shop" />
-        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
+        <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
           {recent.map((p) => (<ProductCard key={p.id} product={p} />))}
         </div>
       </section>
 
       {/* Most selling */}
-      <section className="max-w-[1300px] mx-auto px-4 pb-12">
+      <section className="max-w-[1300px] 3xl:max-w-[1560px] mx-auto px-4 pb-12">
         <SectionHeader title="সবচেয়ে বেশি বিক্রি" to="/shop" />
         <CarouselRow products={BESTSELLERS} />
       </section>
 
       {/* Blogs */}
-      <section id="blog" className="max-w-[1300px] mx-auto px-4 pb-14">
+      <section id="blog" className="max-w-[1300px] 3xl:max-w-[1560px] mx-auto px-4 pb-14">
         <SectionHeader title="ব্লগ ও খবর" to="/faq" actionLabel="সব দেখুন" />
-        <div className="grid md:grid-cols-3 gap-5">
+        <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
           {BLOGS.map((b) => (
             <article key={b.id} className="bg-white border border-gray-200 rounded-xl overflow-hidden">
               <div className="h-36 flex items-center justify-center text-white font-bold text-xl" style={{ background: 'linear-gradient(135deg, #f97316, #fbbf24)' }}>SP ব্লগ</div>
